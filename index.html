@@ -4,10 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Aqui tem Maktub</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+	</script>
+    <title>Aqui tem Maktub!</title>
 </head>
 <body>
-    <h1>Teste</h1>
-    <script src="script.js"></script>
+    <div id="map" style="height: 100vh"></div>
+	<script type="module">
+		import {LeafletMap, TileLayer} from 'leaflet';
+        const map = new LeafletMap('map').setView([-23.4210615, -51.9289899], 12);
+        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+	        maxZoom: 19,
+	        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+	</script>
 </body>
 </html>

@@ -29,7 +29,11 @@
             popupAnchor: [0, -48]
         });
 
-        const marker = new Marker([-23.4210615, -51.9289899], {icon: myIcon}).addTo(map);
+        const marker = new Marker([-23.4210615, -51.9289899], {icon: myIcon}).addTo(map).bindPopup('<b>Teste Maktub!</b><br>França lindo.', {
+            className: ''
+        });
+        
+        
 	</script>
 </body>
 </html>

@@ -13,13 +13,23 @@
 <body>
     <div id="map" style="height: 100vh"></div>
 	<script type="module">
-		import {LeafletMap, TileLayer, AttributionControl} from 'leaflet';
+		import {LeafletMap, TileLayer, Marker, DivIcon, AttributionControl} from 'leaflet';
         const map = new LeafletMap('map', {attributionControl: false}).setView([-23.4210615, -51.9289899], 12);
         new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
         new TileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5h7z_1_afe1a0fe92217d5d08d2651f', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
         }).addTo(map);
+
+        const myIcon = new DivIcon({
+            className: '',
+            html: '<div class="pin"><img src="brasao-maktub.png" alt=""></div>',
+            iconSize: [40, 40],
+            iconAnchor: [20, 48],
+            popupAnchor: [0, -48]
+        });
+
+        const marker = new Marker([-23.4210615, -51.9289899], {icon: myIcon}).addTo(map);
 	</script>
 </body>
 </html>

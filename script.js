@@ -25,19 +25,19 @@ const myIcon = new DivIcon({
 const markersList = [  
     { 
         id: 1, 
-        coord: { lat: -23.4181684, lon: -51.9346706},
-        titulo: "Cruzamento da Horácio Raccanello",
+        coord: { lat: -23.4180736, lon: -51.934791},
+        titulo: "Frente ao Nobel",
         responsavel: "Eduardo França",
         endereco: {
             cidade: "Maringá",
             estado: "Paraná",
             pais: "Brasil",
             rua: "Rua Piratininga",
-            numero: " 874",
-            bairro: "Zona 01",
-            cep: "87013-100"},
+            numero: "879",
+            bairro: "Zona 09",
+            cep: "87030-070"},
         fotos: [
-            "./assets/foto-maktub.jpg"]
+            "https://i.postimg.cc/YqXSm5JW/Whats-App-Image-2026-2-07-at-15-41-00.jpg"]
     }, 
     {
         id: 2, 
@@ -86,7 +86,23 @@ const markersList = [
             cep: "86828-000"},
         fotos: [
             "https://i.postimg.cc/DZcxCwc6/Whats-App-Image-2026-11-20-at-06-26-23.jpg"]
-    }
+    },
+    { 
+        id: 5, 
+        coord: { lat: -23.4172144, lon: -51.9347097},
+        titulo: "Cruzamento da João Paulino",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. João Paulino Vieira Filho",
+            numero: "190",
+            bairro: "Centro",
+            cep: "87020-015"},
+        fotos: [
+            "https://i.postimg.cc/RVWkX2WR/Whats-App-Image-2026-12-07-at-15-41-00.jpg"]
+    },
 ]
 
 function strFormat(str, prefix, suffix) {

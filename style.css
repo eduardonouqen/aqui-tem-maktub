@@ -1,6 +1,11 @@
 body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
+    height: 100%;
+}
+
+#map {
+    flex: 1;
 }
 
 .pin {
@@ -73,4 +78,34 @@ body {
 .popup-card .leaflet-popup-close-button {
     color: #fff;
     text-shadow: 0 0 4px rgba(0,0,0,.6);
+}
+
+.div-creditos {
+    height: 3vh;
+    background-color: #343a40;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+
+.div-creditos p {
+    margin: 0;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.div-creditos a {
+    margin: 0;
+    color: #fc1433;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.div-creditos a:hover {
+    margin: 0;
+    color: #bb1b30;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
 }

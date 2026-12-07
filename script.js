@@ -17,12 +17,23 @@ const myIcon = new DivIcon({
     popupAnchor: [0, -48]
 });
 
-// class markerInfo {
-//     constructor(latitude, longitude, titulo, endereco, cidade, estado, fotos)
-//         this.latitude = latitude 
-// } 
-
 const markersList = [  
+    { 
+        id: 0, // Usado internamente para diferenciar marcadores de teste
+        coord: { lat: 0, lon: 0}, // *Obrigatorio*
+        titulo: "Teste",          // *Obrigatorio*
+        responsavel: "Teste",     // *Obrigatorio*
+        endereco: {
+            cidade: "Teste",      // *Obrigatorio*
+            estado: "Teste",      // *Obrigatorio*
+            pais: "Teste",        // *Obrigatorio*
+            rua: "Teste",         // *Obrigatorio*
+            numero: "Teste",
+            bairro: "Teste",
+            cep: "Teste"},
+        fotos: [                  // *Obrigatorio* ao menos 1 foto
+            "./assets/foto-maktub.jpg"]
+    }, 
     { 
         id: 1, 
         coord: { lat: -23.4180736, lon: -51.934791},
@@ -105,21 +116,28 @@ const markersList = [
     },
 ]
 
-function strFormat(str, prefix, suffix) {
+function formataSeHouver(str, prefix, suffix) {
     if (str != "") {
         return `${prefix}${str}${suffix}`;
     }
     return "";
 }
 
+function formatarEndereco(endereco) {
+    return `${endereco.rua}${formataSeHouver(endereco.numero, ", ", "")}${formataSeHouver(endereco.bairro, " - ", "")}${formataSeHouver(endereco.cidade, ", ", "")}${formataSeHouver(endereco.estado, ", ", "")}${formataSeHouver(endereco.cep, ", ", "")}`;
+}
+
 markersList.forEach(element => {
+    // Pula marcadores de teste
+    if (element.id <= 0) { return; }
+
     const marker = new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
     `
         <div class="card">
             <img class="card-img" src="${element.fotos[0]}" alt="">
             <div class="card-body">
                 <h3>${element.titulo}</h3>
-                <div class="card-row"><span>Endereço:</span><span>${element.endereco.rua}${strFormat(element.endereco.numero, ", ", "")}${strFormat(element.endereco.bairro, " - ", "")}${strFormat(element.endereco.cidade, ", ", "")}${strFormat(element.endereco.estado, ", ", "")}${strFormat(element.endereco.cep, ", ", "")}</span></div>
+                <div class="card-row"><span>Endereço:</span><span>${formatarEndereco(element.endereco)}</span></div>
                 <div class="card-row"><span>Colado por:</span><span>${element.responsavel}</span></div>
             </div>
         </div>

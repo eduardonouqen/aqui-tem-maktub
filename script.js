@@ -1,6 +1,6 @@
 import { LeafletMap, TileLayer, Marker, DivIcon, AttributionControl } from 'leaflet';
 
-const map = new LeafletMap('map', {attributionControl: false}).setView([-23.4181684, -51.9346706], 12);
+const map = new LeafletMap('map', {attributionControl: false}).setView([-15.4181684, -51.9346706], 5);
 
 new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
 

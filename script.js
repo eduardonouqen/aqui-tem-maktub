@@ -54,6 +54,22 @@ const markersList = [
             cep: "70160-900"},
         fotos: [
             "https://i.postimg.cc/YMP7BPSD/Whats-App-Image-2026-12-05-at-14-59-17.jpg"]
+    },
+    {
+        id: 3, 
+        coord: { lat: -20.4498233, lon: -54.5559223},
+        titulo: "CNOD 2026 - Campo Grande",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Campo Grande",
+            estado: "Mato Grosso do Sul",
+            pais: "Brasil",
+            rua: "Av. Waldir dos Santos Pereira",
+            numero: "",
+            bairro: "Parque dos Poderes",
+            cep: "79031-330"},
+        fotos: [
+            "https://i.postimg.cc/2jQYDQ0X/Whats-App-Image-2026-12-07-at-15-25-20.jpg"]
     }
 ]
 

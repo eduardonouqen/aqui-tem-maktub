@@ -205,6 +205,7 @@ body {
 
 .btn-enviar-adesivo-content p{
     margin: 0;
+    font-size: 0.9rem;
 }
 
 .btn-enviar-adesivo-content:hover {

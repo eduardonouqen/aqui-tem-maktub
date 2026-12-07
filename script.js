@@ -41,19 +41,19 @@ const markersList = [
     }, 
     {
         id: 2, 
-        coord: { lat: -23.415946, lon: -51.939505},
-        titulo: "Dummy Marker",
+        coord: { lat: -15.7984208, lon: -47.8665614},
+        titulo: "Congresso Nacional",
         responsavel: "Eduardo França",
         endereco: {
-            cidade: "Maringá",
-            estado: "Paraná",
+            cidade: "Brasília",
+            estado: "Distrito Federal",
             pais: "Brasil",
-            rua: "Avenida Duque de Caixias",
-            numero: " 1030",
-            bairro: "Zona 01",
-            cep: "10101-010"},
+            rua: "Praça dos 3 Poderes",
+            numero: "",
+            bairro: "",
+            cep: "70160-900"},
         fotos: [
-            "./assets/foto-maktub.jpg"]
+            "https://i.postimg.cc/YMP7BPSD/Whats-App-Image-2026-12-05-at-14-59-17.jpg"]
     }
 ]
 

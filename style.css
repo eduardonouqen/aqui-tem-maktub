@@ -177,7 +177,7 @@ body {
     cursor: pointer;
     padding: 8px;
     border-radius: 8px;
-    box-shadow: rgba(252, 65, 96, 0.2) 0 15px 30px -5px;
+    box-shadow: rgba(252, 65, 65, 0.2) 0 15px 30px -5px;
     -webkit-user-select: none;
     text-decoration: none;
     user-select: none;

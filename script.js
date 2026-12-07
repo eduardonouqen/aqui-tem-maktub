@@ -89,6 +89,13 @@ const markersList = [
     }
 ]
 
+function strFormat(str, prefix, suffix) {
+    if (str != "") {
+        return `${prefix}${str}${suffix}`;
+    }
+    return "";
+}
+
 markersList.forEach(element => {
     const marker = new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
     `
@@ -96,7 +103,7 @@ markersList.forEach(element => {
             <img class="card-img" src="${element.fotos[0]}" alt="">
             <div class="card-body">
                 <h3>${element.titulo}</h3>
-                <div class="card-row"><span>Endereço:</span><span>${element.endereco.rua}, ${element.endereco.numero} - ${element.endereco.bairro}, ${element.endereco.cidade} - ${element.endereco.estado}, ${element.endereco.cep}</span></div>
+                <div class="card-row"><span>Endereço:</span><span>${element.endereco.rua}${strFormat(element.endereco.numero, ", ", "")}${strFormat(element.endereco.bairro, " - ", "")}${strFormat(element.endereco.cidade, ", ", "")}${strFormat(element.endereco.estado, ", ", "")}${strFormat(element.endereco.cep, ", ", "")}</span></div>
                 <div class="card-row"><span>Colado por:</span><span>${element.responsavel}</span></div>
             </div>
         </div>

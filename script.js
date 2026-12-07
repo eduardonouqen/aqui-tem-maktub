@@ -70,6 +70,22 @@ const markersList = [
             cep: "79031-330"},
         fotos: [
             "https://i.postimg.cc/2jQYDQ0X/Whats-App-Image-2026-12-07-at-15-25-20.jpg"]
+    },
+    {
+        id: 4, 
+        coord: { lat: -23.9121814, lon: -51.1842687},
+        titulo: "MAPY - Restaurante e Cafe",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Mauá da Serra",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "BR-376",
+            numero: "296",
+            bairro: "Serra do Cadeado",
+            cep: "86828-000"},
+        fotos: [
+            "https://i.postimg.cc/DZcxCwc6/Whats-App-Image-2026-11-20-at-06-26-23.jpg"]
     }
 ]
 

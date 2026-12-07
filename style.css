@@ -110,3 +110,60 @@ body {
     text-decoration: none;
     font-size: 0.9rem;
 }
+
+.card-img-wrap {
+    position: relative;
+}
+
+.btn-expandir {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,.45);
+    color: #fff;
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-expandir:hover {
+    background: rgba(0,0,0,.7);
+}
+
+.img-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-viewer.open {
+    display: flex;
+}
+
+.img-viewer img {
+    max-width: 94vw;
+    max-height: 94vh;
+    object-fit: contain;
+}
+
+.img-viewer-close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+}

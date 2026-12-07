@@ -128,13 +128,15 @@ function formatarEndereco(endereco) {
 }
 
 markersList.forEach(element => {
-    // Pula marcadores de teste
     if (element.id <= 0) { return; }
 
     const marker = new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
     `
         <div class="card">
-            <img class="card-img" src="${element.fotos[0]}" alt="">
+            <div class="card-img-wrap">
+                <img class="card-img" src="${element.fotos[0]}" alt="">
+                <button type="button" class="btn-expandir" title="Expandir foto" aria-label="Expandir foto">⛶</button>
+            </div>
             <div class="card-body">
                 <h3>${element.titulo}</h3>
                 <div class="card-row"><span>Endereço:</span><span>${formatarEndereco(element.endereco)}</span></div>
@@ -146,5 +148,34 @@ markersList.forEach(element => {
         minWidth: 300,
         maxWidth: 300
     });
-    
+});
+
+const viewer = document.createElement('div');
+viewer.className = 'img-viewer';
+viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Fechar">&times;</button><img alt="">';
+document.body.appendChild(viewer);
+
+const viewerImg = viewer.querySelector('img');
+
+function abrirViewer(src) {
+    viewerImg.src = src;
+    viewer.classList.add('open');
+}
+
+function fecharViewer() {
+    viewer.classList.remove('open');
+    viewerImg.src = '';
+}
+
+viewer.addEventListener('click', fecharViewer);
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharViewer();
+});
+
+document.addEventListener('click', e => {
+    const btn = e.target.closest('.btn-expandir');
+    if (btn) {
+        e.stopPropagation();
+        abrirViewer(btn.closest('.card').querySelector('.card-img').src);
+    }
 });

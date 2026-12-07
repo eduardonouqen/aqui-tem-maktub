@@ -3,48 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aqui tem Maktub!</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
+
 	<script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
 	</script>
-    <title>Aqui tem Maktub!</title>
+	<script type="module" src="script.js" defer ></script>
 </head>
 <body>
     <div id="map" style="height: 100vh"></div>
-	<script type="module">
-		import {LeafletMap, TileLayer, Marker, DivIcon, AttributionControl} from 'leaflet';
-        const map = new LeafletMap('map', {attributionControl: false}).setView([-23.4181684, -51.9346706], 12);
-        new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
-        new TileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5h7z_1_afe1a0fe92217d5d08d2651f', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        }).addTo(map);
-
-        const myIcon = new DivIcon({
-            className: '',
-            html: '<div class="pin"><img src="./assets/brasao-maktub.webp" alt=""></div>',
-            iconSize: [40, 40],
-            iconAnchor: [20, 48],
-            popupAnchor: [0, -48]
-        });
-
-        const marker = new Marker([-23.4181684, -51.9346706], {icon: myIcon}).addTo(map).bindPopup(`
-            <div class="card">
-                <img class="card-img" src="./assets/foto-maktub.jpg" alt="">
-                <div class="card-body">
-                    <h3>Cruzamento da Horácio Raccanello</h3>
-                    <div class="card-row"><span>Endereço:</span><span>Rua Piratininga, 874 - Zona 01, Maringá - PR, 87013-100</span></div>
-                    <div class="card-row"><span>Colado por:</span><span>Eduardo França</span></div>
-                </div>
-            </div>
-        `, {
-            className: 'popup-card',
-            minWidth: 300,
-            maxWidth: 300
-        });
-        
-        
-	</script>
 </body>
 </html>

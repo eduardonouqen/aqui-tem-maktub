@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +10,12 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
 
-	<script type="importmap">
+    <script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
 	</script>
-	<script type="module" src="script.js" defer ></script>
+    <script type="module" src="script.js" defer></script>
 </head>
+
 <body>
     <div id="map" style="height: 97vh"></div>
     <div class="div-creditos">
@@ -26,9 +28,45 @@
     </div>
     <div class="btn-enviar-adesivo">
         <div class="btn-enviar-adesivo-content">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-add-bold"><path d="M12.0205 3.25C12.4347 3.25005 12.7705 3.58582 12.7705 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.7705V20C12.7705 20.4142 12.4347 20.75 12.0205 20.75C11.6063 20.75 11.2705 20.4142 11.2705 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.2705V4C11.2705 3.58579 11.6063 3.25 12.0205 3.25Z" fill="currentColor"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke-width="1.5" class="solar solar-add-bold">
+                <path
+                    d="M12.0205 3.25C12.4347 3.25005 12.7705 3.58582 12.7705 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.7705V20C12.7705 20.4142 12.4347 20.75 12.0205 20.75C11.6063 20.75 11.2705 20.4142 11.2705 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.2705V4C11.2705 3.58579 11.6063 3.25 12.0205 3.25Z"
+                    fill="currentColor" />
+            </svg>
             <p>Enviar meu adesivo</p>
         </div>
     </div>
+    <div class="form-container">
+        <form class="form">
+            <div class="form-group">
+                <label for="email">Nome *</label>
+                <input type="text" id="nome" name="nome" required="">
+            </div>
+            <div class="form-group">
+                <label for="email">Seu número *</label>
+                <input type="tel" id="numero" name="numero" required="" placeholder="(44) 99999-9999">
+            </div>
+            <div class="form-group">
+                <label for="email">Localização no Google Maps *</label>
+                <input type="text" id="loc" name="loc" required="">
+            </div>
+            <div class="folder-container">
+                <div class="folder">
+                    <div class="front-side">
+                        <div class="tip"></div>
+                        <div class="cover"></div>
+                    </div>
+                    <div class="back-side cover"></div>
+                </div>
+                <label class="custom-file-upload">
+                    <input class="title" type="file" />
+                    Envie sua imagem
+                </label>
+            </div>
+            <button class="form-submit-btn" type="submit">Submit</button>
+        </form>
+    </div>
 </body>
+
 </html>

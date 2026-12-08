@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -18,6 +18,7 @@
 
 <body>
     <div id="map" style="height: 97vh"></div>
+
     <div class="div-creditos">
         <p>
             Feito por quem faz o Ⓜ️
@@ -26,7 +27,8 @@
             <a href="https://www.linkedin.com/in/felipe-chatalov/" target="_blank">Chatalov</a>
         </p>
     </div>
-    <div class="btn-enviar-adesivo">
+
+    <div class="btn-enviar-adesivo" id="btn-abrir-form">
         <div class="btn-enviar-adesivo-content">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                 stroke-width="1.5" class="solar solar-add-bold">
@@ -37,35 +39,45 @@
             <p>Enviar meu adesivo</p>
         </div>
     </div>
-    <div class="form-container">
-        <form class="form">
-            <div class="form-group">
-                <label for="email">Nome *</label>
-                <input type="text" id="nome" name="nome" required="">
-            </div>
-            <div class="form-group">
-                <label for="email">Seu número *</label>
-                <input type="tel" id="numero" name="numero" required="" placeholder="(44) 99999-9999">
-            </div>
-            <div class="form-group">
-                <label for="email">Localização no Google Maps *</label>
-                <input type="text" id="loc" name="loc" required="">
-            </div>
-            <div class="folder-container">
-                <div class="folder">
-                    <div class="front-side">
-                        <div class="tip"></div>
-                        <div class="cover"></div>
-                    </div>
-                    <div class="back-side cover"></div>
+
+    <div class="modal-overlay" id="modal-form">
+        <div class="form-container">
+            <button type="button" class="modal-close" id="btn-fechar-form" aria-label="Fechar">&times;</button>
+            <form class="form">
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" required>
                 </div>
-                <label class="custom-file-upload">
-                    <input class="title" type="file" />
-                    Envie sua imagem
-                </label>
-            </div>
-            <button class="form-submit-btn" type="submit">Submit</button>
-        </form>
+                <div class="form-group">
+                    <label for="numero">Seu número *</label>
+                    <input type="tel" id="numero" name="numero" required placeholder="(44) 99999-9999">
+                </div>
+                <div class="form-group-line">
+                    <div class="form-group">
+                        <label for="lat">Latitude *</label>
+                        <input type="number" step="any" id="lat" name="lat" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="long">Longitude *</label>
+                        <input type="number" step="any" id="long" name="long" required>
+                    </div>
+                </div>
+                <div class="folder-container">
+                    <div class="folder">
+                        <div class="front-side">
+                            <div class="tip"></div>
+                            <div class="cover"></div>
+                        </div>
+                        <div class="back-side cover"></div>
+                    </div>
+                    <label class="custom-file-upload" id="upload-label">
+                        <input class="title" type="file" accept="image/*" id="file-input" />
+                        <span class="upload-text">Envie sua imagem</span>
+                    </label>
+                </div>
+                <button class="form-submit-btn" type="submit">Enviar</button>
+            </form>
+        </div>
     </div>
 </body>
 

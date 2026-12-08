@@ -179,3 +179,46 @@ document.addEventListener('click', e => {
         abrirViewer(btn.closest('.card').querySelector('.card-img').src);
     }
 });
+
+const modalForm = document.getElementById('modal-form');
+
+function abrirModal() {
+    modalForm.classList.add('open');
+}
+
+function fecharModal() {
+    modalForm.classList.remove('open');
+}
+
+document.getElementById('btn-abrir-form').addEventListener('click', abrirModal);
+document.getElementById('btn-fechar-form').addEventListener('click', fecharModal);
+
+modalForm.addEventListener('click', e => {
+    if (e.target === modalForm) fecharModal();
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharModal();
+});
+
+const fileInput = document.getElementById('file-input');
+const uploadLabel = document.getElementById('upload-label');
+const uploadText = uploadLabel.querySelector('.upload-text');
+const TEXTO_PADRAO = 'Envie sua imagem';
+
+function atualizarUpload() {
+    const file = fileInput.files[0];
+    if (file) {
+        uploadText.textContent = file.name;
+        uploadText.title = file.name;
+        uploadLabel.classList.add('has-file');
+    } else {
+        uploadText.textContent = TEXTO_PADRAO;
+        uploadText.title = '';
+        uploadLabel.classList.remove('has-file');
+    }
+}
+
+fileInput.addEventListener('change', atualizarUpload);
+
+fileInput.form.addEventListener('reset', () => setTimeout(atualizarUpload));

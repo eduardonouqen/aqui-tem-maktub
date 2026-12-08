@@ -1,6 +1,7 @@
-import { LeafletMap, TileLayer, Marker, DivIcon, AttributionControl } from 'leaflet';
+import { LeafletMap, TileLayer, Marker, DivIcon, AttributionControl, Popup } from 'leaflet';
 
-const map = new LeafletMap('map', {attributionControl: false}).setView([-15.4181684, -51.9346706], 5);
+const map = new LeafletMap( 'map', 
+    {attributionControl: false}).setView([-15.4181684, -51.9346706], 5);
 
 new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
 
@@ -130,7 +131,25 @@ function formatarEndereco(endereco) {
 markersList.forEach(element => {
     if (element.id <= 0) { return; }
 
-    const marker = new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
+    // const popup = new Popup(`
+    //     <div class="card">
+    //         <div class="card-img-wrap">
+    //             <img class="card-img" src="${element.fotos[0]}" alt="">
+    //             <button type="button" class="btn-expandir" title="Expandir foto" aria-label="Expandir foto">⛶</button>
+    //         </div>
+    //         <div class="card-body">
+    //             <h3>${element.titulo}</h3>
+    //             <div class="card-row"><span>Endereço:</span><span>${formatarEndereco(element.endereco)}</span></div>
+    //             <div class="card-row"><span>Colado por:</span><span>${element.responsavel}</span></div>
+    //         </div>
+    //     </div>
+    // `, {
+    //     className: 'popup-card',
+    //     minWidth: 300,
+    //     maxWidth: 300
+    // })
+
+    new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
     `
         <div class="card">
             <div class="card-img-wrap">
@@ -179,3 +198,34 @@ document.addEventListener('click', e => {
         abrirViewer(btn.closest('.card').querySelector('.card-img').src);
     }
 });
+
+var TmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
+`
+    <div class="card">
+        <div class="card-img-wrap">
+            <img class="card-img" src="./assets/brasao-maktub.webp" alt="">
+            <button type="button" class="btn-expandir" title="Expandir foto" aria-label="Expandir foto">⛶</button>
+        </div>
+        <div class="card-body">
+            <h3>ADICIONE SEU MARCADOR</h3>
+            <div class="card-row"><span>Endereço:</span><span>ENDERECO</span></div>
+            <div class="card-row"><span>Colado por:</span><span>VOCE</span></div>
+        </div>
+    </div>
+`, {
+    className: 'popup-card',
+    minWidth: 300,
+    maxWidth: 300
+});
+
+function onMapClick(e) {
+    console.log(e);
+    
+
+    TmpMarker.removeFrom(map);
+    TmpMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
+    TmpMarker.addTo(map);
+}
+
+map.on('click', onMapClick);
+

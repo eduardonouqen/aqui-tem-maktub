@@ -131,24 +131,6 @@ function formatarEndereco(endereco) {
 markersList.forEach(element => {
     if (element.id <= 0) { return; }
 
-    // const popup = new Popup(`
-    //     <div class="card">
-    //         <div class="card-img-wrap">
-    //             <img class="card-img" src="${element.fotos[0]}" alt="">
-    //             <button type="button" class="btn-expandir" title="Expandir foto" aria-label="Expandir foto">⛶</button>
-    //         </div>
-    //         <div class="card-body">
-    //             <h3>${element.titulo}</h3>
-    //             <div class="card-row"><span>Endereço:</span><span>${formatarEndereco(element.endereco)}</span></div>
-    //             <div class="card-row"><span>Colado por:</span><span>${element.responsavel}</span></div>
-    //         </div>
-    //     </div>
-    // `, {
-    //     className: 'popup-card',
-    //     minWidth: 300,
-    //     maxWidth: 300
-    // })
-
     new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
     `
         <div class="card">
@@ -199,7 +181,7 @@ document.addEventListener('click', e => {
     }
 });
 
-var TmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
+var tmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
 `
     <div class="card">
         <div class="card-body-tmp">
@@ -220,10 +202,9 @@ var TmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
 function onMapClick(e) {
     console.log(e);
     
-
-    TmpMarker.removeFrom(map);
-    TmpMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
-    TmpMarker.addTo(map);
+    tmpMarker.removeFrom(map);
+    tmpMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
+    tmpMarker.addTo(map);
 }
 
 map.on('click', onMapClick);

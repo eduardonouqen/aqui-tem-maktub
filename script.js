@@ -202,18 +202,17 @@ document.addEventListener('click', e => {
 var TmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
 `
     <div class="card">
-        <div class="card-img-wrap">
-            <img class="card-img" src="./assets/brasao-maktub.webp" alt="">
-            <button type="button" class="btn-expandir" title="Expandir foto" aria-label="Expandir foto">⛶</button>
-        </div>
-        <div class="card-body">
-            <h3>ADICIONE SEU MARCADOR</h3>
-            <div class="card-row"><span>Endereço:</span><span>ENDERECO</span></div>
-            <div class="card-row"><span>Colado por:</span><span>VOCE</span></div>
+        <div class="card-body-tmp">
+            <div class="btn-enviar-adesivo btn-abrir-form">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-add-bold">
+                    <path d="M12.0205 3.25C12.4347 3.25005 12.7705 3.58582 12.7705 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.7705V20C12.7705 20.4142 12.4347 20.75 12.0205 20.75C11.6063 20.75 11.2705 20.4142 11.2705 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.2705V4C11.2705 3.58579 11.6063 3.25 12.0205 3.25Z" fill="currentColor"></path>
+                </svg>
+                <p>Adicionar adesivo</p>
+            </div>
         </div>
     </div>
-`, {
-    className: 'popup-card',
+`, { 
+    className: 'popup-card-tmp popup-tmp',
     minWidth: 300,
     maxWidth: 300
 });
@@ -240,7 +239,12 @@ function fecharModal() {
     modalForm.classList.remove('open');
 }
 
-document.getElementById('btn-abrir-form').addEventListener('click', abrirModal);
+document.addEventListener('click', e => {
+    if (e.target.closest('.btn-abrir-form')) {
+        abrirModal();
+    }
+});
+
 document.getElementById('btn-fechar-form').addEventListener('click', fecharModal);
 
 modalForm.addEventListener('click', e => {

@@ -151,6 +151,106 @@ markersList.forEach(element => {
     });
 });
 
+const SCRIPT_URL = "";
+
+const form = document.getElementById("submission-form");
+const status = document.getElementById("status");
+const button = document.getElementById("submit-button");
+const frame = document.getElementById("submission-frame");
+
+function readFile(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(
+            reader.result.split(",")[1]
+        );
+
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const file = document.getElementById("image").files[0];
+
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+        status.textContent = "Imagem precisa ser menor que 10 MB.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Enviando...";
+
+    const nonce = crypto.randomUUID();
+
+    try {
+        const payload = {
+            nonce,
+            fields: {
+                titulo: document.getElementById("titulo").value,
+                desc: document.getElementById("desc").value,
+                resp: document.getElementById("resp").value,
+                cidade: document.getElementById("cidade").value,
+                uf: document.getElementById("uf").value,
+                pais: document.getElementById("pais").value,
+                rua: document.getElementById("rua").value,
+                numero: document.getElementById("numero").value,
+                bairro: document.getElementById("bairro").value,
+                cep: document.getElementById("cep").value,
+            },
+            image: {
+                name: file.name,
+                type: file.type,
+                data: await readFile(file)
+            }
+        };
+
+        const messageHandler = (event) => {
+            if (event.source !== frame.contentWindow) return;
+            if (event.data?.nonce !== nonce) return;
+
+            window.removeEventListener("message", messageHandler);
+            button.disabled = false;
+
+            if (event.data.success) {
+                status.textContent = "Submission successful!";
+                form.reset();
+            } else {
+                status.textContent =
+                    "Error: " + event.data.message;
+            }
+        };
+
+        window.addEventListener("message", messageHandler);
+
+        const temporaryForm = document.createElement("form");
+        temporaryForm.method = "POST";
+        temporaryForm.action = SCRIPT_URL;
+        temporaryForm.target = "submission-frame";
+
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "payload";
+        input.value = JSON.stringify(payload);
+
+        temporaryForm.appendChild(input);
+        document.body.appendChild(temporaryForm);
+
+        temporaryForm.submit();
+        temporaryForm.remove();
+
+    } catch (error) {
+        button.disabled = false;
+        status.textContent = "Não foi possível enviar formulário.";
+    }
+});
+
+
 const viewer = document.createElement('div');
 viewer.className = 'img-viewer';
 viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Fechar">&times;</button><img alt="">';

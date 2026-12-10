@@ -304,11 +304,24 @@ var tmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
     maxWidth: 300
 });
 
+function resetFormulario() {
+    document.getElementById("input-nome").value = "";
+    document.getElementById("input-titulo").value = "";
+    document.getElementById("input-numero").value = "";
+    document.getElementById("input-lat").value = tmpMarker.getLatLng().lat;
+    document.getElementById("input-long").value = tmpMarker.getLatLng().lng;
+    document.getElementById("file-input").value = "";
+}
+
 function onMapClick(e) {
     console.log(e);
     
+
     tmpMarker.removeFrom(map);
     tmpMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
+
+    resetFormulario();
+
     tmpMarker.addTo(map);
 }
 

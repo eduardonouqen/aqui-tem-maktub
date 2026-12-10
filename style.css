@@ -1,102 +1,102 @@
 body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
 }
 
 #map {
-    flex: 1;
+  flex: 1;
 }
 
 .pin {
-    position: relative;
-    width: 40px;
-    height: 40px;
+  position: relative;
+  width: 40px;
+  height: 40px;
 }
 
 .pin::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #ff0213;
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(-45deg);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ff0213;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
 }
 
 .pin img {
-    position: absolute;
-    top: 42%;
-    left: 48%;
-    width: 33px;
-    height: 33px;
-    display: block;
-    border-radius: 50%;
-    object-fit: contain;
-    transform: translate(calc(-50% + 1px), calc(-50% + 3px));
+  position: absolute;
+  top: 42%;
+  left: 48%;
+  width: 33px;
+  height: 33px;
+  display: block;
+  border-radius: 50%;
+  object-fit: contain;
+  transform: translate(calc(-50% + 1px), calc(-50% + 3px));
 }
 
 .popup-card-tmp .leaflet-popup-content-wrapper {
-    padding: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
 }
 
 .popup-card-tmp .leaflet-popup-content {
-    margin: 0;
-    width: 280px !important;
+  margin: 0;
+  width: 280px !important;
 }
 
 .popup-card-tmp .leaflet-popup-content p {
-    margin: 0;
+  margin: 0;
 }
 
-.popup-card-tmp  .leaflet-popup-tip {
-    background: #ff3f3f;
-    background-image: linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464);
+.popup-card-tmp .leaflet-popup-tip {
+  background: #ff3f3f;
+  background-image: linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464);
 }
 
 .popup-card-tmp .leaflet-popup-close-button {
-    color: #fff !important;
-    text-shadow: none;
+  color: #fff !important;
+  text-shadow: none;
 }
 
 .popup-card-tmp .leaflet-popup-close-button:hover {
-    color: rgba(255, 255, 255, 0.7) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 .card-img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
 }
 
 .popup-card .leaflet-popup-content-wrapper {
-    padding: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
 }
 
 .popup-card .leaflet-popup-content {
-    margin: 0;
-    width: 280px !important;
+  margin: 0;
+  width: 280px !important;
 }
 
 .popup-card .leaflet-popup-content p {
-    margin: 0;
+  margin: 0;
 }
 
 .card-img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
 }
 
 .card-body {
-    padding: 16px;
+  padding: 16px;
 }
 
 .card-body-tmp {
@@ -104,156 +104,156 @@ body {
 }
 
 .card-body h3 {
-    margin: 0 0 4px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #111;
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
 }
 
 .card-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    font-size: 13px;
-    color: #555;
-    border-bottom: 1px solid #eee;
-    text-align: right;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #555;
+  border-bottom: 1px solid #eee;
+  text-align: right;
 }
 
 .popup-card .leaflet-popup-close-button {
-    color: #fff;
+  color: #fff;
 }
 
 .div-creditos {
-    height: 3vh;
-    background-color: #343a40;
-    display: flex;
-    align-items: center;
-    justify-content: end;
-    padding-right: 8px;
+  height: 3vh;
+  background-color: #343a40;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding-right: 8px;
 }
 
 .div-creditos p {
-    margin: 0;
-    color: #fff;
-    font-size: 0.9rem;
+  margin: 0;
+  color: #fff;
+  font-size: 0.9rem;
 }
 
 .div-creditos a {
-    margin: 0;
-    color: #fc1433;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 0.9rem;
+  margin: 0;
+  color: #fc1433;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
 }
 
 .div-creditos a:hover {
-    margin: 0;
-    color: #bb1b30;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 0.9rem;
+  margin: 0;
+  color: #bb1b30;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
 }
 
 .card-img-wrap {
-    position: relative;
+  position: relative;
 }
 
 .btn-expandir {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: rgba(0,0,0,.45);
-    color: #fff;
-    font-size: 16px;
-    line-height: 26px;
-    text-align: center;
-    cursor: pointer;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 16px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
 }
 
 .btn-expandir:hover {
-    background: rgba(0,0,0,.7);
+  background: rgba(0, 0, 0, .7);
 }
 
 .img-viewer {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(10, 10, 14, 0.45);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(10, 10, 14, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
 }
 
 .img-viewer.open {
-    display: flex;
+  display: flex;
 }
 
 .img-viewer img {
-    max-width: 94vw;
-    max-height: 94vh;
-    object-fit: contain;
+  max-width: 94vw;
+  max-height: 94vh;
+  object-fit: contain;
 }
 
 .img-viewer-close {
-    position: absolute;
-    top: 12px;
-    right: 20px;
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 40px;
-    line-height: 1;
-    cursor: pointer;
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .btn-enviar-adesivo {
-    display: flex;
-    background: linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464);
-    color: #fff;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    padding: 16px;
-    border-radius: 8px;
-    -webkit-user-select: none;
-    text-decoration: none;
-    user-select: none;
-    touch-action: manipulation;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  background: linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 16px;
+  border-radius: 8px;
+  -webkit-user-select: none;
+  text-decoration: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btn-enviar-adesivo p {
-    margin: 0;
+  margin: 0;
 }
 
-.btn-enviar-adesivo-content p{
-    margin: 0;
-    font-size: 0.9rem;
+.btn-enviar-adesivo-content p {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 .btn-enviar-adesivo-content:hover {
-    background: none;
+  background: none;
 }
 
 .btn-enviar-adesivo:hover {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
 .form-container {
   width: 400px;
   background: linear-gradient(#fff, #fff) padding-box,
-              linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464) border-box;
+    linear-gradient(144deg, #ff1b1b, #ff3f3f 50%, #ff6464) border-box;
   border: 2px solid transparent;
   padding: 32px 24px;
   font-size: 14px;
@@ -297,7 +297,7 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  
+
 }
 
 .form-container .form-group label {
@@ -433,6 +433,7 @@ input[type="number"] {
 .folder-container:hover .back-side::before {
   transform: rotateX(-5deg) skewX(5deg);
 }
+
 .folder-container:hover .back-side::after {
   transform: rotateX(-15deg) skewX(12deg);
 }
@@ -543,6 +544,55 @@ input[type="number"] {
   box-sizing: border-box;
 }
 
+.modal-sucesso {
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.modal-sucesso h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.modal-sucesso p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sucesso-icone {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 .modal-overlay.open {
   display: flex;
 }
@@ -558,7 +608,7 @@ input[type="number"] {
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45),
-              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .modal-close {

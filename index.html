@@ -26,12 +26,8 @@
         </p>
     </div>
 
-    
-    <iframe
-        name="submission-frame"
-        id="submission-frame"
-        hidden
-    ></iframe>
+
+    <iframe name="submission-frame" id="submission-frame" hidden></iframe>
 
     <div class="modal-overlay" id="modal-form">
         <div class="form-container">
@@ -76,6 +72,25 @@
             </form>
         </div>
     </div>
+
+    <div class="modal-overlay" id="modal-sucesso">
+        <div class="form-container modal-sucesso">
+            <button type="button" class="modal-close" id="btn-fechar-sucesso" aria-label="Fechar">&times;</button>
+
+            <div class="sucesso-icone">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <h3>Adesivo enviado!</h3>
+            <p>Iremos analisar as informações enviadas para que possamos colocá-lo no mapa.</p>
+
+            <button type="button" class="form-submit-btn" id="btn-ok-sucesso">Fechar</button>
+        </div>
+    </div>
+
 </body>
 
 </html>

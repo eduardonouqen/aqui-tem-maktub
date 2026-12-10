@@ -1,7 +1,7 @@
 import { LeafletMap, TileLayer, Marker, DivIcon, AttributionControl, Popup } from 'leaflet';
 
-const map = new LeafletMap( 'map', 
-    {attributionControl: false}).setView([-15.4181684, -51.9346706], 5);
+const map = new LeafletMap('map',
+    { attributionControl: false }).setView([-15.4181684, -51.9346706], 5);
 
 new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
 
@@ -18,10 +18,10 @@ const myIcon = new DivIcon({
     popupAnchor: [0, -48]
 });
 
-const markersList = [  
-    { 
+const markersList = [
+    {
         id: 0, // Usado internamente para diferenciar marcadores de teste
-        coord: { lat: 0, lon: 0}, // *Obrigatorio*
+        coord: { lat: 0, lon: 0 }, // *Obrigatorio*
         titulo: "Teste",          // *Obrigatorio*
         responsavel: "Teste",     // *Obrigatorio*
         endereco: {
@@ -31,13 +31,14 @@ const markersList = [
             rua: "Teste",         // *Obrigatorio*
             numero: "Teste",
             bairro: "Teste",
-            cep: "Teste"},
+            cep: "Teste"
+        },
         fotos: [                  // *Obrigatorio* ao menos 1 foto
             "./assets/foto-maktub.jpg"]
-    }, 
-    { 
-        id: 1, 
-        coord: { lat: -23.4180736, lon: -51.934791},
+    },
+    {
+        id: 1,
+        coord: { lat: -23.4180736, lon: -51.934791 },
         titulo: "Frente ao Nobel",
         responsavel: "Eduardo França",
         endereco: {
@@ -47,13 +48,14 @@ const markersList = [
             rua: "Rua Piratininga",
             numero: "879",
             bairro: "Zona 09",
-            cep: "87030-070"},
+            cep: "87030-070"
+        },
         fotos: [
             "https://i.postimg.cc/YqXSm5JW/Whats-App-Image-2026-2-07-at-15-41-00.jpg"]
-    }, 
+    },
     {
-        id: 2, 
-        coord: { lat: -15.7984208, lon: -47.8665614},
+        id: 2,
+        coord: { lat: -15.7984208, lon: -47.8665614 },
         titulo: "Congresso Nacional",
         responsavel: "Eduardo França",
         endereco: {
@@ -63,13 +65,14 @@ const markersList = [
             rua: "Praça dos 3 Poderes",
             numero: "",
             bairro: "",
-            cep: "70160-900"},
+            cep: "70160-900"
+        },
         fotos: [
             "https://i.postimg.cc/YMP7BPSD/Whats-App-Image-2026-12-05-at-14-59-17.jpg"]
     },
     {
-        id: 3, 
-        coord: { lat: -20.4498233, lon: -54.5559223},
+        id: 3,
+        coord: { lat: -20.4498233, lon: -54.5559223 },
         titulo: "CNOD 2026 - Campo Grande",
         responsavel: "Eduardo França",
         endereco: {
@@ -79,13 +82,14 @@ const markersList = [
             rua: "Av. Waldir dos Santos Pereira",
             numero: "",
             bairro: "Parque dos Poderes",
-            cep: "79031-330"},
+            cep: "79031-330"
+        },
         fotos: [
             "https://i.postimg.cc/2jQYDQ0X/Whats-App-Image-2026-12-07-at-15-25-20.jpg"]
     },
     {
-        id: 4, 
-        coord: { lat: -23.9121814, lon: -51.1842687},
+        id: 4,
+        coord: { lat: -23.9121814, lon: -51.1842687 },
         titulo: "MAPY - Restaurante e Cafe",
         responsavel: "Eduardo França",
         endereco: {
@@ -95,13 +99,14 @@ const markersList = [
             rua: "BR-376",
             numero: "296",
             bairro: "Serra do Cadeado",
-            cep: "86828-000"},
+            cep: "86828-000"
+        },
         fotos: [
             "https://i.postimg.cc/DZcxCwc6/Whats-App-Image-2026-11-20-at-06-26-23.jpg"]
     },
-    { 
-        id: 5, 
-        coord: { lat: -23.4172144, lon: -51.9347097},
+    {
+        id: 5,
+        coord: { lat: -23.4172144, lon: -51.9347097 },
         titulo: "Cruzamento da João Paulino",
         responsavel: "Eduardo França",
         endereco: {
@@ -111,7 +116,8 @@ const markersList = [
             rua: "Av. João Paulino Vieira Filho",
             numero: "190",
             bairro: "Centro",
-            cep: "87020-015"},
+            cep: "87020-015"
+        },
         fotos: [
             "https://i.postimg.cc/RVWkX2WR/Whats-App-Image-2026-12-07-at-15-41-00.jpg"]
     },
@@ -131,8 +137,8 @@ function formatarEndereco(endereco) {
 markersList.forEach(element => {
     if (element.id <= 0) { return; }
 
-    new Marker([element.coord.lat, element.coord.lon], {icon: myIcon}).addTo(map).bindPopup(
-    `
+    new Marker([element.coord.lat, element.coord.lon], { icon: myIcon }).addTo(map).bindPopup(
+        `
         <div class="card">
             <div class="card-img-wrap">
                 <img class="card-img" src="${element.fotos[0]}" alt="">
@@ -155,6 +161,16 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpu2dPfCaIltudseQNw
 
 const form = document.getElementById("form");
 const button = document.getElementById("button-submit-form");
+
+const modalSucesso = document.getElementById("modal-sucesso");
+
+function abrirSucesso() {
+    modalSucesso.classList.add("open");
+}
+
+function fecharSucesso() {
+    modalSucesso.classList.remove("open");
+}
 
 function readFile(file) {
     return new Promise((resolve, reject) => {
@@ -229,32 +245,38 @@ form.addEventListener("submit", async (event) => {
 
         // Para receber resposta do servidor
         const handler = (event) => {
-            const iframe = document.getElementById("submission-frame");
-            if (!iframe) { return; }
-
             const response = event.data;
-            if (!response || response.nonce !== currentNonce) { return };
+            if (!response || response.nonce !== currentNonce) { return; }
 
-            window.removeEventListener("message", handler)
+            window.removeEventListener("message", handler);
+            clearTimeout(timeoutId);
+            button.disabled = false;
 
             if (response.success) {
-                alert("Sucesso!");
+                fecharModal();
+                tmpMarker.removeFrom(map);
+                resetFormulario();
+                abrirSucesso();
             } else {
                 alert("Erro: " + response.message);
             }
         };
         window.addEventListener("message", handler);
 
+        const timeoutId = setTimeout(() => {
+            window.removeEventListener("message", handler);
+            button.disabled = false;
+            alert("O servidor demorou para responder. Tente novamente.");
+        }, 30000);
+
         sendForm.submit();
         sendForm.remove();
-        button.disabled = false;
 
     } catch (error) {
         console.log("Não foi possível processar pedido: " + error);
         button.disabled = false;
     }
 });
-
 
 const viewer = document.createElement('div');
 viewer.className = 'img-viewer';
@@ -286,8 +308,8 @@ document.addEventListener('click', e => {
     }
 });
 
-var tmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
-`
+var tmpMarker = new Marker([0, 0], { icon: myIcon }).bindPopup(
+    `
     <div class="card">
         <div class="card-body-tmp">
             <div class="btn-enviar-adesivo btn-abrir-form">
@@ -298,7 +320,7 @@ var tmpMarker = new Marker([0, 0], {icon: myIcon}).bindPopup(
             </div>
         </div>
     </div>
-`, { 
+`, {
     className: 'popup-card-tmp popup-tmp',
     minWidth: 300,
     maxWidth: 300
@@ -311,11 +333,12 @@ function resetFormulario() {
     document.getElementById("input-lat").value = tmpMarker.getLatLng().lat;
     document.getElementById("input-long").value = tmpMarker.getLatLng().lng;
     document.getElementById("file-input").value = "";
+    atualizarUpload();
 }
 
 function onMapClick(e) {
     console.log(e);
-    
+
 
     tmpMarker.removeFrom(map);
     tmpMarker.setLatLng([e.latlng.lat, e.latlng.lng]);
@@ -376,3 +399,13 @@ fileInput.addEventListener('change', atualizarUpload);
 
 fileInput.form.addEventListener('reset', () => setTimeout(atualizarUpload));
 
+document.getElementById("btn-fechar-sucesso").addEventListener("click", fecharSucesso);
+document.getElementById("btn-ok-sucesso").addEventListener("click", fecharSucesso);
+
+modalSucesso.addEventListener("click", e => {
+    if (e.target === modalSucesso) fecharSucesso();
+});
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") fecharSucesso();
+});

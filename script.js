@@ -382,6 +382,16 @@ const uploadLabel = document.getElementById('upload-label');
 const uploadText = uploadLabel.querySelector('.upload-text');
 const TEXTO_PADRAO = 'Envie sua imagem';
 
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (file && file.size > 10 * 1024 * 1024) {
+        fileInput.setCustomValidity('A imagem deve ter no máximo 10 MB.');
+        fileInput.reportValidity();
+    } else {
+        fileInput.setCustomValidity('');
+    }
+});
+
 function atualizarUpload() {
     const file = fileInput.files[0];
     if (file) {

@@ -151,12 +151,10 @@ markersList.forEach(element => {
     });
 });
 
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpu2dPfCaIltudseQNwDWf4hFeagKCQEbA84BJA41u9h5LOXOStyaS3zp00CkNcpaU/exec";
 
-const form = document.getElementById("submission-form");
-const status = document.getElementById("status");
-const button = document.getElementById("submit-button");
-const frame = document.getElementById("submission-frame");
+const form = document.getElementById("form");
+const button = document.getElementById("button-submit-form");
 
 function readFile(file) {
     return new Promise((resolve, reject) => {
@@ -174,34 +172,35 @@ function readFile(file) {
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const file = document.getElementById("image").files[0];
+    const file = document.getElementById("file-input").files[0];
 
-    if (!file) return;
+    // Checagem de informações
+    // Arquivo
+    if (!file) { return };
+    if (file.size > 10 * 1024 * 1024) { return; }
 
-    if (file.size > 10 * 1024 * 1024) {
-        status.textContent = "Imagem precisa ser menor que 10 MB.";
-        return;
-    }
+    // Verificar tamanho do nome do responsavel, titulo do adesivo e numero 
+
+    // Verifica se a latitude e longitude
+    // if (!validate(tmpMarker.getLatLng.lat, tmpMarker.getLatLng.lng)) {
+    //     console.error("Latitude ou Longitude inválido.");
+    //     return;
+    // }
 
     button.disabled = true;
-    status.textContent = "Enviando...";
-
-    const nonce = crypto.randomUUID();
 
     try {
+        const nonce = crypto.randomUUID();
         const payload = {
             nonce,
-            fields: {
-                titulo: document.getElementById("titulo").value,
-                desc: document.getElementById("desc").value,
-                resp: document.getElementById("resp").value,
-                cidade: document.getElementById("cidade").value,
-                uf: document.getElementById("uf").value,
-                pais: document.getElementById("pais").value,
-                rua: document.getElementById("rua").value,
-                numero: document.getElementById("numero").value,
-                bairro: document.getElementById("bairro").value,
-                cep: document.getElementById("cep").value,
+            campos: {
+                pessoa: document.getElementById("input-nome").value.trim(),
+                titulo: document.getElementById("input-titulo").value.trim(),
+                numero: document.getElementById("input-numero").value.trim(),
+            },
+            coord: {
+                lat: tmpMarker.getLatLng().lat,
+                lng: tmpMarker.getLatLng().lng,
             },
             image: {
                 name: file.name,
@@ -209,44 +208,50 @@ form.addEventListener("submit", async (event) => {
                 data: await readFile(file)
             }
         };
+        console.log("payload created: ", payload);
 
-        const messageHandler = (event) => {
-            if (event.source !== frame.contentWindow) return;
-            if (event.data?.nonce !== nonce) return;
+        const sendForm = document.createElement("form");
 
-            window.removeEventListener("message", messageHandler);
-            button.disabled = false;
-
-            if (event.data.success) {
-                status.textContent = "Submission successful!";
-                form.reset();
-            } else {
-                status.textContent =
-                    "Error: " + event.data.message;
-            }
-        };
-
-        window.addEventListener("message", messageHandler);
-
-        const temporaryForm = document.createElement("form");
-        temporaryForm.method = "POST";
-        temporaryForm.action = SCRIPT_URL;
-        temporaryForm.target = "submission-frame";
+        sendForm.method = "POST";
+        sendForm.action = SCRIPT_URL;
+        sendForm.target = "submission-frame";
 
         const input = document.createElement("input");
+
         input.type = "hidden";
         input.name = "payload";
         input.value = JSON.stringify(payload);
 
-        temporaryForm.appendChild(input);
-        document.body.appendChild(temporaryForm);
+        sendForm.appendChild(input);
+        document.body.appendChild(sendForm);
 
-        temporaryForm.submit();
-        temporaryForm.remove();
+        const currentNonce = payload.nonce;
+
+        // Para receber resposta do servidor
+        const handler = (event) => {
+            const iframe = document.getElementById("submission-frame");
+            if (!iframe) { return; }
+
+            const response = event.data;
+            if (!response || response.nonce !== currentNonce) { return };
+
+            window.removeEventListener("message", handler)
+
+            if (response.success) {
+                alert("Sucesso!");
+            } else {
+                alert("Erro: " + response.message);
+            }
+        };
+        window.addEventListener("message", handler);
+
+        sendForm.submit();
+        sendForm.remove();
+        button.disabled = false;
 
     } catch (error) {
+        console.log("Não foi possível processar pedido: " + error);
         button.disabled = false;
-        status.textContent = "Não foi possível enviar formulário.";
     }
 });
 

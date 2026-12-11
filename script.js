@@ -396,13 +396,22 @@ const uploadText = uploadLabel.querySelector('.upload-text');
 const TEXTO_PADRAO = 'Envie sua imagem';
 
 fileInput.addEventListener('change', () => {
-    const file = fileInput.files[0];
-    if (file && file.size > 10 * 1024 * 1024) {
-        fileInput.setCustomValidity('A imagem deve ter no máximo 10 MB.');
-        fileInput.reportValidity();
-    } else {
+    const MAX_SIZE = 10 * 1024 * 1024;
+
+    fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+
+        if (file && file.size > MAX_SIZE) {
+            fileInput.value = "";
+            fileInput.setCustomValidity('A imagem deve ter no máximo 10 MB.');
+            fileInput.reportValidity();
+            atualizarUpload();
+            return;
+        }
+
         fileInput.setCustomValidity('');
-    }
+        atualizarUpload();
+    });
 });
 
 function atualizarUpload() {

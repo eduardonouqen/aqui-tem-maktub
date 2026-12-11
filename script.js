@@ -449,3 +449,66 @@ modalSucesso.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") fecharSucesso();
 });
+
+function videoFallback(container) {
+    const { webm, mp4 } = container.dataset;
+
+    const video = document.createElement('video');
+    video.autoplay = true;
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+
+    if (webm) {
+        const s = document.createElement('source');
+        s.src = webm;
+        s.type = 'video/webm';
+        video.appendChild(s);
+    }
+    if (mp4) {
+        const s = document.createElement('source');
+        s.src = mp4;
+        s.type = 'video/mp4';
+        video.appendChild(s);
+    }
+
+    container.replaceChildren(video);
+    video.play().catch(() => { });
+}
+
+function iniciarTutorialJxl(container) {
+    const img = new Image();
+    img.alt = container.dataset.alt || '';
+
+    img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) container.replaceChildren(img);
+        else videoFallback(container);
+    });
+    img.addEventListener('error', () => videoFallback(container));
+
+    img.src = container.dataset.jxl;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-jxl]').forEach(iniciarTutorialJxl);
+});
+
+const modalTutorial = document.getElementById('modal-tutorial');
+
+function fecharTutorial() {
+    modalTutorial.classList.remove('open');
+    modalTutorial.querySelector('video')?.pause();
+}
+
+document.getElementById('btn-fechar-tutorial').addEventListener('click', fecharTutorial);
+document.getElementById('btn-ok-tutorial').addEventListener('click', fecharTutorial);
+
+modalTutorial.addEventListener('click', e => {
+    if (e.target === modalTutorial) fecharTutorial();
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharTutorial();
+});

@@ -351,35 +351,40 @@ input[type="number"] {
 }
 
 .form-submit-btn {
-    position: relative;
+  position: relative;
 }
 
 .form-submit-btn .spinner {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    box-sizing: border-box;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: girar 0.7s linear infinite;
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
 }
 
 .form-submit-btn.loading .spinner {
-    display: block;
+  display: block;
 }
 
 .form-submit-btn.loading .btn-texto {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 @keyframes girar {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .form-container .form-submit-btn {
@@ -639,8 +644,8 @@ input[type="number"] {
 .modal-overlay .form-container {
   position: relative;
   width: 100%;
-  max-width: 400px;
-  max-height: 100%;
+  max-width: 90vh;
+  max-height: 90vh;
   overflow-y: auto;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -664,4 +669,100 @@ input[type="number"] {
 
 .modal-close:hover {
   color: #ff0213;
+}
+
+#modal-tutorial {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-overlay .form-container.modal-claro {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #222;
+}
+
+.modal-tutorial h3 {
+  color: #353a40;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-claro .modal-close {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-claro .modal-close:hover {
+  color: #ff0213;
+}
+
+.modal-claro .tutorial {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.modal-claro .tutorial-passos-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-claro .tutorial-passos-solo {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+}
+
+.modal-claro .tutorial-passos {
+  color: #ff0213;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0;
+
+}
+
+.modal-claro .tutorial-passos-descricao {
+  color: #353a40;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.modal-overlay .form-container.modal-tutorial {
+  width: min(90vw, 720px);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.modal-tutorial > * {
+  min-width: 0;
+}
+
+.modal-tutorial h3,
+.modal-tutorial .tutorial-passos,
+.modal-tutorial .form-submit-btn {
+  flex-shrink: 0;
+}
+
+.modal-tutorial .tutorial {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-tutorial .tutorial img,
+.modal-tutorial .tutorial video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }

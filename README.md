@@ -23,6 +23,7 @@ O site foi desenvolvido em colaboração com [@Felipe Chatalov](https://github.c
 
 ```
 ├── CNAME
+├── README.md
 └── aqui-tem-maktub/
     ├── index.html
     ├── style.css

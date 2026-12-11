@@ -8,7 +8,7 @@ O site foi desenvolvido em colaboração com [@Felipe Chatalov](https://github.c
 - 🖌️ **CSS3**
 - ⚙️ **JavaScript**
 - 🧩 **Google Script**
-- 🗺️ **Leaflet Library **
+- 🗺️ **Leaflet Library**
 - 📍 **Carto API**
 
 ## ✨ Funcionalidades

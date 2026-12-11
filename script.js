@@ -162,6 +162,16 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpu2dPfCaIltudseQNw
 const form = document.getElementById("form");
 const button = document.getElementById("button-submit-form");
 
+const btnTexto = button.querySelector(".btn-texto");
+let enviando = false;
+
+function setLoading(ativo) {
+    enviando = ativo;
+    button.disabled = ativo;
+    button.classList.toggle("loading", ativo);
+    button.setAttribute("aria-busy", ativo);
+}
+
 const modalSucesso = document.getElementById("modal-sucesso");
 
 function abrirSucesso() {
@@ -188,6 +198,9 @@ function readFile(file) {
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    event.preventDefault();
+    if (enviando) return;
+
     const file = document.getElementById("file-input").files[0];
 
     // Checagem de informações
@@ -203,7 +216,7 @@ form.addEventListener("submit", async (event) => {
     //     return;
     // }
 
-    button.disabled = true;
+    setLoading(true);
 
     try {
         const nonce = crypto.randomUUID();
@@ -250,7 +263,7 @@ form.addEventListener("submit", async (event) => {
 
             window.removeEventListener("message", handler);
             clearTimeout(timeoutId);
-            button.disabled = false;
+            setLoading(false);
 
             if (response.success) {
                 fecharModal();
@@ -265,7 +278,7 @@ form.addEventListener("submit", async (event) => {
 
         const timeoutId = setTimeout(() => {
             window.removeEventListener("message", handler);
-            button.disabled = false;
+            setLoading(false);
             alert("O servidor demorou para responder. Tente novamente.");
         }, 30000);
 

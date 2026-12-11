@@ -349,6 +349,38 @@ input[type="number"] {
   border-color: #ff0213;
 }
 
+.form-submit-btn {
+    position: relative;
+}
+
+.form-submit-btn .spinner {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    box-sizing: border-box;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+.form-submit-btn.loading .spinner {
+    display: block;
+}
+
+.form-submit-btn.loading .btn-texto {
+    visibility: hidden;
+}
+
+@keyframes girar {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
 .form-container .form-submit-btn {
   display: flex;
   align-items: flex-start;

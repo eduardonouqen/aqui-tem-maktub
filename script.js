@@ -18,6 +18,14 @@ const myIcon = new DivIcon({
     popupAnchor: [0, -48]
 });
 
+const myTmpIcon = new DivIcon({
+    className: '',
+    html: '<div class="pin"><img src="./assets/tmp-icon.webp" alt=""></div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 48],
+    popupAnchor: [0, -48]
+});
+
 const markersList = [
     {
         id: 0, // Usado internamente para diferenciar marcadores de teste
@@ -321,7 +329,7 @@ document.addEventListener('click', e => {
     }
 });
 
-var tmpMarker = new Marker([0, 0], { icon: myIcon }).bindPopup(
+var tmpMarker = new Marker([0, 0], { icon: myTmpIcon }).bindPopup(
     `
     <div class="card">
         <div class="card-body-tmp">

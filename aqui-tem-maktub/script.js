@@ -129,6 +129,125 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/RVWkX2WR/Whats-App-Image-2026-12-07-at-15-41-00.jpg"]
     },
+    {
+        id: 6,
+        coord: { lat: -25.55094629, lon: -54.57492828 },
+        titulo: "Pousada Evelina",
+        responsavel: "Cascatinha",
+        endereco: {
+            cidade: "Foz do Iguaçu",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Irlan Kalichewski",
+            numero: "171",
+            bairro: "Yolanda",
+            cep: "85853-190"
+        },
+        fotos: [
+            "https://i.postimg.cc/X7qV8dRK/adesivo-pousada-evelina.jpg"]
+    },
+    {
+        id: 7,
+        coord: { lat: -24.79237896, lon: -53.28881979 },
+        titulo: "Restaurante Peroza",
+        responsavel: "Cascatinha",
+        endereco: {
+            cidade: "Corbélia",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Hortência",
+            numero: "1468",
+            bairro: "Centro",
+            cep: "85420-000"
+        },
+        fotos: [
+            "https://i.postimg.cc/tgjQLxMS/adesivo-peroza-restaurante.jpg"]
+    },
+    {
+        id: 8,
+        coord: { lat: -23.91413738, lon: -51.97863579 },
+        titulo: "Placa de Fenix",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Fenix",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Pedro Livon",
+            numero: "156",
+            bairro: "Centro",
+            cep: "86950-000"
+        },
+        fotos: [
+            "https://i.postimg.cc/kGDkxF25/Whats-App-Image-2026-12-13-at-17-50-09.jpg"]
+    },
+    {
+        id: 9,
+        coord: { lat: -23.40730002, lon: -51.94173396 },
+        titulo: "Master",
+        responsavel: "Murilo Menchon",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Mario Clapier Urbinati",
+            numero: "280",
+            bairro: "Zona 07",
+            cep: "87020-260"
+        },
+        fotos: [
+            "https://i.postimg.cc/qRqmYB42/Whats-App-Image-2026-12-13-at-17-49-13.jpg"]
+    },
+    {
+        id: 10,
+        coord: { lat: -25.44737962, lon: -49.23289061 },
+        titulo: "Setor de Ciências Biológicas UFPR",
+        responsavel: "Caio Davaus",
+        endereco: {
+            cidade: "Curitiba",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Cel. Francisco H. dos Santos",
+            numero: "100",
+            bairro: "Jardim das Américas",
+            cep: "81531-980"
+        },
+        fotos: [
+            "https://i.postimg.cc/s2mjmmgS/IMG-5112.jpg"]
+    },
+    {
+        id: 11,
+        coord: { lat: -23.41108179, lon: -51.94387071 },
+        titulo: "Teto do Banheiro do Container",
+        responsavel: "Riacho",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Paranaguá",
+            numero: "137",
+            bairro: "Zona 07",
+            cep: "87020-190"
+        },
+        fotos: [
+            "https://i.postimg.cc/6pLt6cRj/1000263194.jpg"]
+    },
+    {
+        id: 12,
+        coord: { lat: -23.41108179, lon: -51.94387071 },
+        titulo: "Piratas da Madrugada",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Cerro Azul",
+            numero: "1780",
+            bairro: "Zona 02",
+            cep: "87010-500"
+        },
+        fotos: [
+            "https://i.postimg.cc/bdffpSwW/1000263188.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {

@@ -13,11 +13,11 @@ O site foi desenvolvido em colaboração com [@Felipe Chatalov](https://github.c
 
 ## ✨ Funcionalidades
 
-- ✅ **Tutorial para iniciantes**
-- ✅ **Mapa interativo**
-- ✅ **Formulário para enviar seu próprio adesivo**
-- ✅ **Visualizar fotos em tela cheia**
-- ✅ **Olhar marcadores com informações de adesivos já colados**
+- **Tutorial para iniciantes**
+- **Mapa interativo**
+- **Formulário para enviar seu próprio adesivo**
+- **Visualizar fotos em tela cheia**
+- **Olhar marcadores com informações de adesivos já colados**
 
 ## 📁 Estrutura de Arquivos
 

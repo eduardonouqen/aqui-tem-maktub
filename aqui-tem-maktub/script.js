@@ -450,6 +450,15 @@ document.addEventListener("keydown", e => {
     if (e.key === "Escape") fecharSucesso();
 });
 
+function isMobile() {
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+        return navigator.userAgentData.mobile;
+    }
+    const ua = navigator.userAgent;
+    const iPadOS = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || iPadOS;
+}
+
 function videoFallback(container) {
     const { webm, mp4 } = container.dataset;
 
@@ -479,6 +488,11 @@ function videoFallback(container) {
 }
 
 function iniciarTutorialJxl(container) {
+    if (isMobile()) {
+        videoFallback(container);
+        return;
+    }
+
     const img = new Image();
     img.alt = container.dataset.alt || '';
 

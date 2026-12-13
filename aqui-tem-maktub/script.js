@@ -233,7 +233,7 @@ const markersList = [
     },
     {
         id: 12,
-        coord: { lat: -23.4427885, lon: -51.9328734 },
+        coord: { lat: -23.44284414517145, lon: -51.93287730216981 },
         titulo: "Piratas da Madrugada",
         responsavel: "Eduardo França",
         endereco: {

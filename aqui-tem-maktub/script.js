@@ -248,6 +248,23 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/bdffpSwW/1000263188.jpg"]
     },
+    {
+        id: 13,
+        coord: { lat: -23.37572155, lon: -51.95204662 },
+        titulo: "Casa do Marçal",
+        responsavel: "Rafael Marçal",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Pioneiro Richard Derner",
+            numero: "360",
+            bairro: "Jardim Monte Rei",
+            cep: "87010-500"
+        },
+        fotos: [
+            "https://i.postimg.cc/ZRyMr0Mg/1000328397.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {

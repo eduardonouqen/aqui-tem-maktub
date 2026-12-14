@@ -1,7 +1,7 @@
 import { LeafletMap, TileLayer, Marker, DivIcon, AttributionControl, Popup } from 'leaflet';
 
 const map = new LeafletMap('map',
-    { attributionControl: false }).setView([-15.4181684, -51.9346706], 5);
+    { attributionControl: false }).setView([-15.4181684, -53.9346706], 3);
 
 new AttributionControl({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' }).addTo(map);
 
@@ -265,6 +265,23 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/ZRyMr0Mg/1000328397.jpg"]
     },
+    {
+        id: 14,
+        coord: { lat: 34.1999061, lon: -90.5746256 },
+        titulo: "Ground Zero Blues Club",
+        responsavel: "Tio Thiago",
+        endereco: {
+            cidade: "Clarksdale",
+            estado: "Mississippi",
+            pais: "Estados Unidos",
+            rua: "Delta Ave",
+            numero: "387",
+            bairro: "Downtown",
+            cep: "38614"
+        },
+        fotos: [
+            "https://i.postimg.cc/tg7cznGd/Whats-App-Image-2026-12-14-at-06-21-40.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {
@@ -306,7 +323,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpu2dPfCaIltudseQNw
 const form = document.getElementById("form");
 const button = document.getElementById("button-submit-form");
 
-const btnTexto = button.querySelector(".btn-texto");
 let enviando = false;
 
 function setLoading(ativo) {

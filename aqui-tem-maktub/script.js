@@ -282,6 +282,40 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/tg7cznGd/Whats-App-Image-2026-12-14-at-06-21-40.jpg"]
     },
+    {
+        id: 15,
+        coord: { lat: -23.41984013, lon: -51.93165741 },
+        titulo: "Poste dos Fundos Avenida Center",
+        responsavel: "Riacho",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Mauá",
+            numero: "3058",
+            bairro: "Centro",
+            cep: "87020-035"
+        },
+        fotos: [
+            "https://i.postimg.cc/Ss0jLmL6/1000263189.jpg"]
+    },
+    {
+        id: 16,
+        coord: { lat: -23.41819736, lon: -51.93454149 },
+        titulo: "Cruzameno da Horácio Racanello",
+        responsavel: "Murilo Menchon",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Advogado Horácio Racanello",
+            numero: "5480",
+            bairro: "Zona 07",
+            cep: "87013-040"
+        },
+        fotos: [
+            "https://i.postimg.cc/2y0ztYW7/1000263193.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {

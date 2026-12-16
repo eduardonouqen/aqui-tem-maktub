@@ -316,6 +316,23 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/2y0ztYW7/1000263193.jpg"]
     },
+    {
+        id: 17,
+        coord: { lat: -23.4485562, lon: -51.9507719 },
+        titulo: "Oficina Mott Café",
+        responsavel: "Tio Thiago",
+        endereco: {
+            cidade: "Maringá",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Av. Arquiteto Nildo Ribeiro da Rocha",
+            numero: "4164",
+            bairro: "Higienópolis",
+            cep: "87060-390"
+        },
+        fotos: [
+            "https://i.postimg.cc/y8rp68cc/Whats-App-Image-2026-12-15-at-21-59-00.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {

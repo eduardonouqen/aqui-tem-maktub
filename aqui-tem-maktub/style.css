@@ -134,6 +134,17 @@ body {
   padding-right: 8px;
 }
 
+@media (max-width: 600px) {
+  .div-creditos {
+  height: 3vh;
+  background-color: #343a40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+}
+}
+
 .div-creditos p {
   margin: 0;
   color: #fff;

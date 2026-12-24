@@ -333,6 +333,23 @@ const markersList = [
         fotos: [
             "https://i.postimg.cc/y8rp68cc/Whats-App-Image-2026-12-15-at-21-59-00.jpg"]
     },
+    {
+        id: 18,
+        coord: { lat: -24.0290047, lon: -52.01056 },
+        titulo: "Placa de Barbosa Ferraz",
+        responsavel: "Eduardo França",
+        endereco: {
+            cidade: "Barbosa Ferraz",
+            estado: "Paraná",
+            pais: "Brasil",
+            rua: "Rua Marechal Deodoro da Fonseca",
+            numero: "750",
+            bairro: "Centro",
+            cep: "86960-000"
+        },
+        fotos: [
+            "https://i.postimg.cc/bv3ZLWCx/Whats-App-Image-2026-12-23-at-21-13-26.jpg"]
+    },
 ]
 
 function formataSeHouver(str, prefix, suffix) {

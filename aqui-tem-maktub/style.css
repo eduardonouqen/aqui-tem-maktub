@@ -712,12 +712,6 @@ input[type="number"] {
   color: #ff0213;
 }
 
-.modal-claro .tutorial {
-  background: rgba(255, 255, 255, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
 .modal-claro .tutorial-passos-group {
   display: flex;
   flex-direction: column;
@@ -745,10 +739,18 @@ input[type="number"] {
 }
 
 .modal-overlay .form-container.modal-tutorial {
-  width: min(90vw, 720px);
+  --reservado: 340px;
+  --proporcao: 1.7778;
+  width: fit-content;
   max-width: 90vw;
-  max-height: 90vh;
+  height: auto;
+  max-height: 95dvh;
   overflow: hidden;
+}
+
+.modal-tutorial > *:not(.tutorial):not(.modal-close) {
+  width: 0;
+  min-width: 100%;
 }
 
 .modal-tutorial > * {
@@ -761,19 +763,35 @@ input[type="number"] {
   flex-shrink: 0;
 }
 
-.modal-tutorial .tutorial {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .modal-tutorial .tutorial img,
 .modal-tutorial .tutorial video {
-  width: auto;
+  display: block;
   height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  max-width: none;
+  max-height: none;
+  width: min(
+    672px,
+    calc(90vw - 52px),
+    calc((95dvh - var(--reservado)) * var(--proporcao))
+  );
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .modal-overlay .form-container.modal-tutorial {
+    --reservado: 400px;
+  }
+}
+
+.modal-claro .tutorial,
+.modal-tutorial .tutorial {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
